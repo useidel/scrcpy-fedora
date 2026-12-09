@@ -7,7 +7,7 @@ Version:        5.0.1
 Name:           %{pkgname}
 Release:        1%{?dist}
 Summary:        Display and control your Android device
-License:        ASL 2.0
+License:        Apache-2.0
 
 URL:            %{forgeurl}
 Source0:        %{forgesource}
@@ -16,6 +16,7 @@ Source1:        https://github.com/Genymobile/%{pkgname}/releases/download/v%{ve
 BuildRequires:  meson gcc cmake
 BuildRequires:  java-devel >= 11
 BuildRequires:  libusb1-devel ffmpeg-devel libdrm-devel
+BuildRequires:  desktop-file-utils
 
 BuildRequires:  pkgconfig(sdl3)
 BuildRequires:  pkgconfig(ffms2)
@@ -40,6 +41,9 @@ connected on USB (or over TCP/IP).
 %install
 %meson_install
 
+%check
+desktop-file-validate %{buildroot}%{_datadir}/applications/%{pkgname}*.desktop
+
 %files
 %license LICENSE
 %doc README.md FAQ.md
@@ -55,7 +59,6 @@ connected on USB (or over TCP/IP).
 %changelog
 * Thu Oct 08 2026 Udo Seidel <udoseidel@gmx.de> 5.0.1-1
 - Accept DRM_FORMAT_RG88 for NV12 chroma plane (#7070 [github.com], #7073 [github.com])
-- Fix H.265 hardware decoding on Windows (#7072 [github.com])
 - Use the GPU of the renderer for VA-API decoding (#7075 [github.com], #7081 [github.com])
 - Force EGL only if VA-API is enabled (#7079 [github.com])
 
@@ -249,10 +252,10 @@ connected on USB (or over TCP/IP).
 - Fix workarounds for ONYX devices (#5182 [github.com])
 - Accept float values for --max-fps (265a15e [github.com])
 - Upgrade SDL to 2.30.7 in Windows releases
--  Various technical fixes
+- Various technical fixes
 
 * Sat Aug 03 2024 Udo Seidel <udoseidel@gmx.de> 2.6.1-1
-- Inject finger input whenever possible (#5162 [github.com], #5163
+- Inject finger input whenever possible (#5162 [github.com], #5163 [github.com])
 
 * Thu Aug 01 2024 Udo Seidel <udoseidel@gmx.de> 2.6-1
 - Add audio playback capture method (#4380, #5102)

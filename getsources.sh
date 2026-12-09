@@ -1,4 +1,4 @@
-#!/usr/bin/bash -x
+#!/usr/bin/bash -x 
 
 PATH=/usr/bin:/usr/sbin/
 export PATH
@@ -9,15 +9,14 @@ export PATH
 rpmdev-setuptree
 
 # Get the version from the SPEC file
-MYVER=`grep ^Version *.spec |awk '{print $2}'`
+MYVER=`grep ^Version scrcpy.spec |awk '{print $2}'`
 
 # copy the also needed patch file(s) to the RPMBUILD space
 # again this is different from the $GITHUB_WORKSPACE
 ###cp *.patch /github/home/rpmbuild/SOURCES
 
-# Now download the sources to the correspoding RPMBUILD directory
+# Now download the sources to the corresponding RPMBUILD directory
 cd /github/home/rpmbuild/SOURCES
-wget -nd https://github.com/Genymobile/scrcpy/archive/refs/tags/v${MYVER}.tar.gz -O scrcpy-${MYVER}.tar.gz
-wget -nd https://github.com/Genymobile/scrcpy/releases/download/v${MYVER}/scrcpy-server-v${MYVER}
+spectool -g -R scrcpy.spec
 
 
