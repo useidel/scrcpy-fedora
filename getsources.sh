@@ -16,7 +16,8 @@ MYVER=`grep ^Version scrcpy.spec |awk '{print $2}'`
 ###cp *.patch /github/home/rpmbuild/SOURCES
 
 # Now download the sources to the corresponding RPMBUILD directory
+cp scrcpy.spec /github/home/rpmbuild/SPECS
 cd /github/home/rpmbuild/SOURCES
-spectool -g -R scrcpy.spec
+spectool -g -R /github/home/rpmbuild/SPECS/scrcpy.spec
 
 
