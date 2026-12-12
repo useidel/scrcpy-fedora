@@ -1,6 +1,6 @@
 %define         pkgname         scrcpy
 %global         forgeurl        https://github.com/Genymobile/%{pkgname}
-Version:        5.0.1
+Version:        5.1
 
 %forgemeta -i
 
@@ -57,6 +57,34 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{pkgname}*.desktop
 
 
 %changelog
+* Sat Dec 12 2026 Udo Seidel <udoseidel@gmx.de> 5.1-1
+- Add --vd-name to pass a custom virtual display name (#7002 [github.com], #7204 [github.com])
+- Express window size in physical pixels (#7096 [github.com], #7122 [github.com])
+- Fix hardware decoding fallback per session (#7117 [github.com], #7168 [github.com])
+- Fix launching apps on a new display on Android 17+ (#7048 [github.com], #7055 [github.com])
+- Show display details in --list-displays (#7174 [github.com])
+- Print lists regardless of the log level (#7173 [github.com])
+- Improve manual rotation (MOD+r) reliability (#5647 [github.com], #7163 [github.com])
+- Prepend config packet to every key frame (fix recordings) (#5992 [github.com], #7129 [github.com])
+- Set a send timeout on video and audio sockets (#6992 [github.com], #7090 [github.com], #7102 [github.com])
+- Fix duplicate gamepads on start (#7187 [github.com], #7188 [github.com])
+- Recognize "no permissions" ADB device state (#7104 [github.com], #7124 [github.com])
+- Handle Ctrl+C on Windows in OTG mode (#7139 [github.com])
+- Fix multi-character text events in mixed mode (#7143 [github.com])
+- Enable text input only if text events are used (#6818 [github.com], #7143 [github.com], #7135 [github.com])
+- Fix connection failures on startup (#7147 [github.com])
+- Ignore MOD+q on key up (#7149 [github.com])
+- Apply log level before post-processing options (#6712 [github.com], #7160 [github.com])
+- Disable voice communication capture on Android 13 (#7100 [github.com], #7179 [github.com])
+- Fix recorder race on startup (#7180 [github.com])
+- Fix audio remaining captured after playback capture failure (2f6e3ed [github.com])
+- Upgrade platform-tools (adb) to 37.0.4
+- Upgrade FFmpeg to 9.1
+- Upgrade SDL to 3.4.22
+- Upgrade dav1d to 1.5.5
+- Various technical fixes
+
+
 * Thu Oct 08 2026 Udo Seidel <udoseidel@gmx.de> 5.0.1-1
 - Accept DRM_FORMAT_RG88 for NV12 chroma plane (#7070 [github.com], #7073 [github.com])
 - Use the GPU of the renderer for VA-API decoding (#7075 [github.com], #7081 [github.com])
